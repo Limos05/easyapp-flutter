@@ -2,28 +2,34 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../../../core/app_config.dart';
 import '../domain/catalog_item.dart';
+import 'catalog_item_dto.dart';
 
 class CatalogApi {
-  CatalogApi(this._client);
+  CatalogApi(this._client, this._config);
 
   final http.Client _client;
-
-  // Cambia la URL y la clave `results` según el API del enunciado.
-  static final _endpoint = Uri.parse(
-    'https://petapi-591531460223.us-central1.run.app/api/products',
-  );
+  final AppConfig _config;
 
   Future<List<CatalogItem>> getItems() async {
     final response = await _client
-        .get(_endpoint)
+        .get(Uri.parse(_config.catalogUrl))
         .timeout(const Duration(seconds: 12));
     if (response.statusCode != 200) {
       throw StateError('La API respondió con estado ${response.statusCode}.');
     }
 
     final decoded = jsonDecode(utf8.decode(response.bodyBytes));
-    final rows = decoded is List ? decoded : decoded['results'] as List;
-    return rows.cast<Map<String, dynamic>>().map(CatalogItem.fromApi).toList();
+    final rows = decoded is Map ? decoded[_config.collectionKey] : decoded;
+    if (rows is! List) {
+      throw FormatException(
+        'La API debe devolver una lista o la clave "${_config.collectionKey}".',
+      );
+    }
+    return [
+      for (final row in rows.cast<Map<String, dynamic>>())
+        CatalogItemDto.fromJson(row).toDomain(),
+    ];
   }
 }

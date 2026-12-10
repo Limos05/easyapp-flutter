@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../../../core/app_config.dart';
 import '../domain/catalog_item.dart';
 import 'catalog_view_model.dart';
 
@@ -37,7 +38,9 @@ class _CatalogPageState extends State<CatalogPage> {
       final items = isCatalog ? _model.items : _model.favorites;
       final error = isCatalog ? _model.catalogError : _model.favoritesError;
       return Scaffold(
-        appBar: AppBar(title: Text(isCatalog ? 'Catálogo' : 'Favoritos')),
+        appBar: AppBar(
+          title: Text(isCatalog ? appConfig.appName : 'Favoritos'),
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(

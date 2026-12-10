@@ -7,18 +7,6 @@ class CatalogItem {
     required this.imageUrl,
   });
 
-  // Adapta estos campos al JSON del enunciado.
-  factory CatalogItem.fromApi(Map<String, dynamic> json) {
-    final price = json['price'] as num?;
-    return CatalogItem(
-      id: json['id'].toString(),
-      title: json['title'] as String,
-      subtitle: price == null ? '' : 'S/ ${price.toStringAsFixed(2)}',
-      description: json['description'] as String? ?? '',
-      imageUrl: json['image'] as String? ?? '',
-    );
-  }
-
   final String id;
   final String title;
   final String subtitle;
