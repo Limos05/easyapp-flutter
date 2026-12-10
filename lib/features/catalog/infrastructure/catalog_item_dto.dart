@@ -10,7 +10,6 @@ class CatalogItemDto {
   });
 
   factory CatalogItemDto.fromJson(Map<String, dynamic> json) {
-    // Ajusta aquí los nombres de los campos al JSON del enunciado.
     final id = json['id'];
     if (id is! num && (id is! String || id.trim().isEmpty)) {
       throw const FormatException('El elemento de la API requiere un id.');
