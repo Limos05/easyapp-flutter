@@ -1,5 +1,4 @@
-name: plantilla_movil
-description: "Base Flutter para practicar listado, detalle y favoritos."
+name: easyapp_flutter
 publish_to: 'none'
 version: 0.1.0+1
 

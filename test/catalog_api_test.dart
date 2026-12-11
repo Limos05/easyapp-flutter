@@ -1,8 +1,8 @@
+import 'package:easyapp_flutter/core/app_config.dart';
+import 'package:easyapp_flutter/features/catalog/infrastructure/catalog_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:plantilla_movil/core/app_config.dart';
-import 'package:plantilla_movil/features/catalog/infrastructure/catalog_api.dart';
 
 void main() {
   const testConfig = AppConfig(

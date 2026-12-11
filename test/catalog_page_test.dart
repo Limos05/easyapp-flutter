@@ -1,11 +1,11 @@
+import 'package:easyapp_flutter/core/service_locator.dart';
+import 'package:easyapp_flutter/features/catalog/application/catalog_use_cases.dart';
+import 'package:easyapp_flutter/features/catalog/domain/catalog_item.dart';
+import 'package:easyapp_flutter/features/catalog/presentation/catalog_page.dart';
+import 'package:easyapp_flutter/features/catalog/presentation/catalog_view_model.dart';
+import 'package:easyapp_flutter/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plantilla_movil/core/service_locator.dart';
-import 'package:plantilla_movil/features/catalog/application/catalog_use_cases.dart';
-import 'package:plantilla_movil/features/catalog/domain/catalog_item.dart';
-import 'package:plantilla_movil/features/catalog/presentation/catalog_page.dart';
-import 'package:plantilla_movil/features/catalog/presentation/catalog_view_model.dart';
-import 'package:plantilla_movil/main.dart';
 
 void main() {
   testWidgets('El login valida los campos y abre el catálogo de práctica', (
