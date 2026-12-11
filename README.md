@@ -20,13 +20,13 @@ Abre el repositorio plantilla y elige **Use this template → Create a new repos
 
 | Qué quieres cambiar | Archivo |
 |---|---|
-| Nombre de la app, URL y clave de la lista | `lib/core/app_config.dart` |
+| Nombre de la app y URL del catálogo | `lib/core/app_config.dart` |
 | Campos que vienen de la API | `lib/features/catalog/infrastructure/catalog_item_dto.dart`, método `fromJson` |
 | Qué mostrar en el listado y detalle | `lib/features/catalog/presentation/catalog_page.dart` |
 | Comportamiento de carga y favoritos | `lib/features/catalog/presentation/catalog_view_model.dart` |
 | Campos que se guardan en SQLite | `lib/core/app_database.dart` y los métodos `toRow` y `fromRow` del modelo |
 
-Si la respuesta es un objeto, coloca en `collectionKey` la clave que contiene la lista. Si la respuesta es una lista, deja esa clave vacía. El adaptador admite la URL de imagen en `image` o `thumbnail`.
+El catálogo admite una lista directa, una lista en `results` o `products`, y un objeto con una única lista en su nivel principal. Si la respuesta contiene varias listas y necesitas elegir una en particular, puedes indicar su clave con `collectionKey`. El adaptador admite el nombre en `title` o `name` y la URL de imagen en `image` o `thumbnail`.
 
 Primero haz que el catálogo cargue y que un toque abra el detalle. Después ajusta los favoritos u otras funciones según la rúbrica. Si cambias la estructura de la tabla de SQLite en un prototipo, prueba con una instalación limpia o agrega una migración.
 

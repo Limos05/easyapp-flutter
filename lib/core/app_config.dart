@@ -1,7 +1,7 @@
 class AppConfig {
   const AppConfig({
     required this.catalogUrl,
-    required this.collectionKey,
+    this.collectionKey = '',
     required this.appName,
   });
 
@@ -10,4 +10,4 @@ class AppConfig {
   final String appName;
 }
 
-const appConfig = AppConfig(appName: '', catalogUrl: '', collectionKey: '');
+const appConfig = AppConfig(appName: '', catalogUrl: '');

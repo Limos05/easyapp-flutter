@@ -8,7 +8,6 @@ void main() {
   const testConfig = AppConfig(
     appName: '',
     catalogUrl: 'https://example.org/products',
-    collectionKey: 'results',
   );
   const item = '{"id":4,"title":"Snack","price":18.99,"image":""}';
 
@@ -20,7 +19,12 @@ void main() {
     expect(await api.getItems(), isEmpty);
   });
 
-  for (final json in ['[$item]', '{"results":[$item]}']) {
+  for (final json in [
+    '[$item]',
+    '{"count":1,"results":[$item]}',
+    '{"total":1,"products":[$item]}',
+    '{"items":[$item]}',
+  ]) {
     test('Lee el catálogo desde $json', () async {
       final api = CatalogApi(
         MockClient((_) async => http.Response(json, 200)),
@@ -45,7 +49,7 @@ void main() {
         MockClient((request) async {
           expect(request.url, Uri.parse(config.catalogUrl));
           return http.Response(
-            '{"products":[{"id":"p1","title":"Comida","price":"13.50","thumbnail":"https://example.org/a.png"}]}',
+            '{"products":[{"id":"p1","name":"Comida","price":"13.50","thumbnail":"https://example.org/a.png"}]}',
             200,
           );
         }),
@@ -54,14 +58,17 @@ void main() {
 
       final item = (await api.getItems()).single;
       expect(item.id, 'p1');
+      expect(item.title, 'Comida');
       expect(item.imageUrl, 'https://example.org/a.png');
       expect(item.subtitle, 'S/ 13.50');
     },
   );
 
-  test('Informa cuando la respuesta utiliza otra clave', () {
+  test('Informa cuando hay varias listas y la clave no está definida', () {
     final api = CatalogApi(
-      MockClient((_) async => http.Response('{"products":[]}', 200)),
+      MockClient(
+        (_) async => http.Response('{"items":[],"categories":[]}', 200),
+      ),
       testConfig,
     );
     expect(api.getItems(), throwsFormatException);

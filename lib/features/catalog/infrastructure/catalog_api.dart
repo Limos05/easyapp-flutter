@@ -24,15 +24,30 @@ class CatalogApi {
     }
 
     final decoded = jsonDecode(utf8.decode(response.bodyBytes));
-    final rows = decoded is Map ? decoded[_config.collectionKey] : decoded;
+    final rows = _readCollection(decoded);
     if (rows is! List) {
-      throw FormatException(
-        'La API debe devolver una lista o la clave "${_config.collectionKey}".',
+      throw const FormatException(
+        'No se encontró una lista de elementos en la respuesta de la API.',
       );
     }
     return [
       for (final row in rows.cast<Map<String, dynamic>>())
         CatalogItemDto.fromJson(row).toDomain(),
     ];
+  }
+
+  Object? _readCollection(Object? decoded) {
+    if (decoded is! Map<String, dynamic>) return decoded;
+
+    final collectionKey = _config.collectionKey.trim();
+    if (collectionKey.isNotEmpty) return decoded[collectionKey];
+
+    for (final key in const ['results', 'products']) {
+      final value = decoded[key];
+      if (value is List) return value;
+    }
+
+    final lists = decoded.values.whereType<List>().toList();
+    return lists.length == 1 ? lists.single : null;
   }
 }
