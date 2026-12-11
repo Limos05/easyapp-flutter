@@ -2,6 +2,8 @@
 
 Proyecto base con catálogo desde una API, pantalla de detalle y favoritos en SQLite. Completa el nombre y la URL en `lib/core/app_config.dart` con los datos del enunciado.
 
+Con la URL vacía puedes probar la navegación desde el formulario de inicio de sesión. Usa un correo de ejemplo y cualquier contraseña. El formulario valida el formato en el dispositivo. Al configurar la URL, la app abre el catálogo directamente.
+
 ## Usarla desde GitHub
 
 Abre el repositorio plantilla y elige **Use this template → Create a new repository**. Clona la copia y abre en VS Code la carpeta que contiene `pubspec.yaml`.

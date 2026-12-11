@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plantilla_movil/core/service_locator.dart';
 import 'package:plantilla_movil/features/catalog/application/catalog_use_cases.dart';
 import 'package:plantilla_movil/features/catalog/domain/catalog_item.dart';
 import 'package:plantilla_movil/features/catalog/presentation/catalog_page.dart';
@@ -7,23 +8,36 @@ import 'package:plantilla_movil/features/catalog/presentation/catalog_view_model
 import 'package:plantilla_movil/main.dart';
 
 void main() {
-  testWidgets('El login permite escribir con la contraseña oculta', (
+  testWidgets('El login valida los campos y abre el catálogo de práctica', (
     tester,
   ) async {
+    final repository = _ExampleCatalog();
+    getIt.registerFactory(
+      () => CatalogViewModel(
+        GetCatalogUseCase(repository),
+        ManageFavoritesUseCase(repository),
+      ),
+    );
+    addTearDown(getIt.reset);
     await tester.pumpWidget(const CatalogApp());
     await tester.pumpAndSettle();
 
     expect(find.text('Iniciar sesión'), findsOneWidget);
+    await tester.tap(find.text('Ingresar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ingresa un correo válido.'), findsOneWidget);
+    expect(find.text('Ingresa una contraseña.'), findsOneWidget);
+
     final fields = find.byType(TextField);
     expect(fields, findsNWidgets(2));
     await tester.enterText(fields.first, 'correo@example.org');
     await tester.enterText(fields.last, 'contraseña');
     expect(tester.widget<TextField>(fields.last).obscureText, isTrue);
-    expect(
-      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
-      isNull,
-    );
-    expect(find.byType(NavigationBar), findsNothing);
+    await tester.tap(find.text('Ingresar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Iniciar sesión'), findsNothing);
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('Snack'), findsOneWidget);
   });
 
   testWidgets('Abre el detalle y permite guardar y quitar un favorito', (

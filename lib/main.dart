@@ -14,6 +14,9 @@ void main() {
 class CatalogApp extends StatelessWidget {
   const CatalogApp({super.key});
 
+  Widget _buildCatalog(BuildContext context) =>
+      CatalogPage(viewModel: getIt<CatalogViewModel>());
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -24,8 +27,8 @@ class CatalogApp extends StatelessWidget {
         useMaterial3: true,
       ),
       home: appConfig.catalogUrl.trim().isEmpty
-          ? const LoginPage()
-          : CatalogPage(viewModel: getIt<CatalogViewModel>()),
+          ? LoginPage(destination: _buildCatalog)
+          : _buildCatalog(context),
     );
   }
 }
