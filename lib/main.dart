@@ -26,9 +26,7 @@ class CatalogApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF126452)),
         useMaterial3: true,
       ),
-      home: appConfig.catalogUrl.trim().isEmpty
-          ? LoginPage(destination: _buildCatalog)
-          : _buildCatalog(context),
+      home: LoginPage(destination: _buildCatalog),
     );
   }
 }

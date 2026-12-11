@@ -15,7 +15,7 @@ void main() {
   test('Devuelve un catálogo vacío antes de configurar la URL', () async {
     final api = CatalogApi(
       MockClient((_) async => fail('La API no debe recibir la solicitud.')),
-      appConfig,
+      const AppConfig(appName: '', catalogUrl: '', collectionKey: ''),
     );
     expect(await api.getItems(), isEmpty);
   });

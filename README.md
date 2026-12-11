@@ -2,7 +2,7 @@
 
 Proyecto base con catálogo desde una API, pantalla de detalle y favoritos en SQLite. Completa el nombre y la URL en `lib/core/app_config.dart` con los datos del enunciado.
 
-Con la URL vacía puedes probar la navegación desde el formulario de inicio de sesión. Usa un correo de ejemplo y cualquier contraseña. El formulario valida el formato en el dispositivo. Al configurar la URL, la app abre el catálogo directamente.
+La app empieza en el formulario de inicio de sesión. Usa un correo de ejemplo y una contraseña de prueba. El formulario valida los campos localmente y abre el catálogo. El catálogo carga los elementos cuando tiene una URL configurada.
 
 ## Usarla desde GitHub
 
