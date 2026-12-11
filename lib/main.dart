@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'core/app_config.dart';
 import 'core/service_locator.dart';
+import 'features/auth/presentation/login_page.dart';
 import 'features/catalog/presentation/catalog_page.dart';
 import 'features/catalog/presentation/catalog_view_model.dart';
 
@@ -23,7 +24,7 @@ class CatalogApp extends StatelessWidget {
         useMaterial3: true,
       ),
       home: appConfig.catalogUrl.trim().isEmpty
-          ? const Scaffold()
+          ? const LoginPage()
           : CatalogPage(viewModel: getIt<CatalogViewModel>()),
     );
   }

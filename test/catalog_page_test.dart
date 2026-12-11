@@ -7,14 +7,22 @@ import 'package:plantilla_movil/features/catalog/presentation/catalog_view_model
 import 'package:plantilla_movil/main.dart';
 
 void main() {
-  testWidgets('La app abre una pantalla vacía cuando falta la URL', (
+  testWidgets('El login permite escribir con la contraseña oculta', (
     tester,
   ) async {
     await tester.pumpWidget(const CatalogApp());
     await tester.pumpAndSettle();
 
-    expect(find.byType(Scaffold), findsOneWidget);
-    expect(find.byType(Text), findsNothing);
+    expect(find.text('Iniciar sesión'), findsOneWidget);
+    final fields = find.byType(TextField);
+    expect(fields, findsNWidgets(2));
+    await tester.enterText(fields.first, 'correo@example.org');
+    await tester.enterText(fields.last, 'contraseña');
+    expect(tester.widget<TextField>(fields.last).obscureText, isTrue);
+    expect(
+      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      isNull,
+    );
     expect(find.byType(NavigationBar), findsNothing);
   });
 
