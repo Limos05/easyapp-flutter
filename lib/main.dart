@@ -22,7 +22,9 @@ class CatalogApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF126452)),
         useMaterial3: true,
       ),
-      home: CatalogPage(viewModel: getIt<CatalogViewModel>()),
+      home: appConfig.catalogUrl.trim().isEmpty
+          ? const Scaffold()
+          : CatalogPage(viewModel: getIt<CatalogViewModel>()),
     );
   }
 }

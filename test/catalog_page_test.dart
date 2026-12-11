@@ -4,8 +4,20 @@ import 'package:plantilla_movil/features/catalog/application/catalog_use_cases.d
 import 'package:plantilla_movil/features/catalog/domain/catalog_item.dart';
 import 'package:plantilla_movil/features/catalog/presentation/catalog_page.dart';
 import 'package:plantilla_movil/features/catalog/presentation/catalog_view_model.dart';
+import 'package:plantilla_movil/main.dart';
 
 void main() {
+  testWidgets('La app abre una pantalla vacía cuando falta la URL', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const CatalogApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(Scaffold), findsOneWidget);
+    expect(find.byType(Text), findsNothing);
+    expect(find.byType(NavigationBar), findsNothing);
+  });
+
   testWidgets('Abre el detalle y permite guardar y quitar un favorito', (
     tester,
   ) async {

@@ -36,14 +36,9 @@ class _CatalogPageState extends State<CatalogPage> {
       final isCatalog = _tab == 0;
       final items = isCatalog ? _model.items : _model.favorites;
       final error = isCatalog ? _model.catalogError : _model.favoritesError;
-      final emptyMessage = switch ((
-        isCatalog,
-        appConfig.catalogUrl.trim().isEmpty,
-      )) {
-        (false, _) => 'Todavía no tienes favoritos.',
-        (true, true) => 'Configura la URL de la API en app_config.dart.',
-        (true, false) => 'El catálogo está vacío.',
-      };
+      final emptyMessage = isCatalog
+          ? 'El catálogo está vacío.'
+          : 'Todavía no tienes favoritos.';
       return Scaffold(
         appBar: AppBar(
           title: Text(isCatalog ? appConfig.appName : 'Favoritos'),
