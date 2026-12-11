@@ -36,6 +36,14 @@ class _CatalogPageState extends State<CatalogPage> {
       final isCatalog = _tab == 0;
       final items = isCatalog ? _model.items : _model.favorites;
       final error = isCatalog ? _model.catalogError : _model.favoritesError;
+      final emptyMessage = switch ((
+        isCatalog,
+        appConfig.catalogUrl.trim().isEmpty,
+      )) {
+        (false, _) => 'Todavía no tienes favoritos.',
+        (true, true) => 'Configura la URL de la API en app_config.dart.',
+        (true, false) => 'El catálogo está vacío.',
+      };
       return Scaffold(
         appBar: AppBar(
           title: Text(isCatalog ? appConfig.appName : 'Favoritos'),
@@ -60,13 +68,7 @@ class _CatalogPageState extends State<CatalogPage> {
                       ),
                     )
                   : items.isEmpty
-                  ? Center(
-                      child: Text(
-                        isCatalog
-                            ? 'El catálogo está vacío.'
-                            : 'Todavía no tienes favoritos.',
-                      ),
-                    )
+                  ? Center(child: Text(emptyMessage))
                   : ListView.builder(
                       padding: const EdgeInsets.all(16),
                       itemCount: items.length,
@@ -74,7 +76,9 @@ class _CatalogPageState extends State<CatalogPage> {
                         final item = items[index];
                         return Card(
                           child: ListTile(
-                            leading: _ItemImage(item: item, size: 48),
+                            leading: item.imageUrl.isEmpty
+                                ? null
+                                : _ItemImage(item: item, size: 48),
                             title: Text(item.title),
                             subtitle: item.subtitle.isEmpty
                                 ? null
@@ -143,8 +147,10 @@ class _DetailPage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                _ItemImage(item: item),
-                const SizedBox(height: 20),
+                if (item.imageUrl.isNotEmpty) ...[
+                  _ItemImage(item: item),
+                  const SizedBox(height: 20),
+                ],
                 Text(item.title, style: theme.textTheme.headlineMedium),
                 if (item.subtitle.isNotEmpty)
                   Text(item.subtitle, style: theme.textTheme.titleLarge),
@@ -189,20 +195,13 @@ class _ItemImage extends StatelessWidget {
   final double? size;
 
   @override
-  Widget build(BuildContext context) {
-    const placeholder = Center(child: Icon(Icons.image_outlined));
-    return SizedBox(
-      width: size,
-      height: size ?? 220,
-      child: item.imageUrl.isEmpty
-          ? placeholder
-          : Image.network(
-              item.imageUrl,
-              fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => placeholder,
-            ),
-    );
-  }
+  Widget build(BuildContext context) => Image.network(
+    item.imageUrl,
+    width: size,
+    height: size ?? 220,
+    fit: BoxFit.contain,
+    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+  );
 }
 
 Future<void> _toggleFavorite(

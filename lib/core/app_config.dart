@@ -10,8 +10,4 @@ class AppConfig {
   final String appName;
 }
 
-const appConfig = AppConfig(
-  appName: 'Catálogo',
-  catalogUrl: 'https://petapi-591531460223.us-central1.run.app/api/products',
-  collectionKey: 'results',
-);
+const appConfig = AppConfig(appName: '', catalogUrl: '', collectionKey: '');

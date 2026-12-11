@@ -14,9 +14,13 @@ class CatalogItemDto {
     if (id is! num && (id is! String || id.trim().isEmpty)) {
       throw const FormatException('El elemento de la API requiere un id.');
     }
+    final title = json['title'];
+    if (title is! String || title.trim().isEmpty) {
+      throw const FormatException('El elemento de la API requiere un título.');
+    }
     return CatalogItemDto(
       id: id.toString(),
-      title: json['title'] as String? ?? 'Sin título',
+      title: title,
       description: json['description'] as String? ?? '',
       imageUrl: (json['image'] ?? json['thumbnail']) as String? ?? '',
       price: num.tryParse(json['price']?.toString() ?? ''),

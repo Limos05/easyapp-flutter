@@ -13,8 +13,11 @@ class CatalogApi {
   final AppConfig _config;
 
   Future<List<CatalogItem>> getItems() async {
+    final url = _config.catalogUrl.trim();
+    if (url.isEmpty) return [];
+
     final response = await _client
-        .get(Uri.parse(_config.catalogUrl))
+        .get(Uri.parse(url))
         .timeout(const Duration(seconds: 12));
     if (response.statusCode != 200) {
       throw StateError('La API respondió con estado ${response.statusCode}.');

@@ -5,13 +5,26 @@ import 'package:plantilla_movil/core/app_config.dart';
 import 'package:plantilla_movil/features/catalog/infrastructure/catalog_api.dart';
 
 void main() {
+  const testConfig = AppConfig(
+    appName: '',
+    catalogUrl: 'https://example.org/products',
+    collectionKey: 'results',
+  );
   const item = '{"id":4,"title":"Snack","price":18.99,"image":""}';
+
+  test('Devuelve un catálogo vacío antes de configurar la URL', () async {
+    final api = CatalogApi(
+      MockClient((_) async => fail('La API no debe recibir la solicitud.')),
+      appConfig,
+    );
+    expect(await api.getItems(), isEmpty);
+  });
 
   for (final json in ['[$item]', '{"results":[$item]}']) {
     test('Lee el catálogo desde $json', () async {
       final api = CatalogApi(
         MockClient((_) async => http.Response(json, 200)),
-        appConfig,
+        testConfig,
       );
       final result = (await api.getItems()).single;
       expect(result.id, '4');
@@ -49,7 +62,7 @@ void main() {
   test('Informa cuando la respuesta utiliza otra clave', () {
     final api = CatalogApi(
       MockClient((_) async => http.Response('{"products":[]}', 200)),
-      appConfig,
+      testConfig,
     );
     expect(api.getItems(), throwsFormatException);
   });
@@ -57,7 +70,7 @@ void main() {
   test('Informa cuando la API devuelve un error HTTP', () {
     final api = CatalogApi(
       MockClient((_) async => http.Response('Service unavailable', 503)),
-      appConfig,
+      testConfig,
     );
     expect(api.getItems(), throwsStateError);
   });
